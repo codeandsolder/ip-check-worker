@@ -50,3 +50,13 @@ jobs:
             console.log('worker fetch smoke passed');
           })().catch(err => {console.error(err);process.exitCode=1;});
           JS
+
+  merge-gate:
+    name: Worker smoke merge gate
+    needs: [worker]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e729629bbe50587a859aecc7da8d606878490e88 # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["worker","success"]]
