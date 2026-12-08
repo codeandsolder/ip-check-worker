@@ -55,7 +55,7 @@ jobs:
     name: Worker smoke merge gate
     needs: [worker]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@2dc0e4afc520b2303bc2e6a479b14d0e5b1716a1 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@1e56d0136a426d2aff1096e95e66f4aea6ffff50 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
