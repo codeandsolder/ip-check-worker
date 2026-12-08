@@ -14,13 +14,13 @@ permissions:
 
 jobs:
   source-quality:
-    uses: codeandsolder/ci-workflows/.github/workflows/source-quality.yml@0ad4848e5d40bd841e13d497cc0fd778f441858a # main
+    uses: codeandsolder/ci-workflows/.github/workflows/source-quality.yml@2dc0e4afc520b2303bc2e6a479b14d0e5b1716a1 # main
 
   merge-gate:
     name: Worker source merge gate
     needs: [source-quality]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@0ad4848e5d40bd841e13d497cc0fd778f441858a # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@2dc0e4afc520b2303bc2e6a479b14d0e5b1716a1 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
