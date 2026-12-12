@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   worker:
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@075b7e65e7de6dd24c685af1479f809ec579253b # ci-release
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@340cae526de957da45896ceb09e7478efe50720a # ci-release
     with:
       rust-targets: wasm32-unknown-unknown
       rustflags: ""
@@ -30,7 +30,7 @@ jobs:
     name: Worker smoke merge gate
     needs: [worker]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@075b7e65e7de6dd24c685af1479f809ec579253b # ci-release
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@340cae526de957da45896ceb09e7478efe50720a # ci-release
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
