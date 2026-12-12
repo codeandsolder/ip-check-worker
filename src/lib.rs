@@ -6,7 +6,7 @@ use http::{HeaderMap, Response, header::CONTENT_TYPE};
 ///
 /// The absent header produces an empty body with status 200. A present
 /// header is returned verbatim, including an IPv6 address or empty value.
-#[must_use]
+#[must_use = "Return the constructed response to the client"]
 pub fn client_ip_response(headers: &HeaderMap) -> Response<Vec<u8>> {
     let mut response = Response::new(Vec::new());
     if let Some(ip) = headers.get("cf-connecting-ip") {

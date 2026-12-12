@@ -23,7 +23,8 @@ jobs:
       command: |
         cargo install --locked --version 0.9.0 worker-build --root "$RUNNER_TEMP/worker-builder" --target-dir "$RUNNER_TEMP/worker-builder-target"
         "$RUNNER_TEMP/worker-builder/bin/worker-build" --release . --locked
-        test -s build/worker/shim.mjs
+        test -s build/index.js
+        test -s build/index_bg.wasm
 
   merge-gate:
     name: Worker smoke merge gate

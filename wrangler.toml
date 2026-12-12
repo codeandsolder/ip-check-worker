@@ -1,5 +1,5 @@
 name = "ip-check-worker"
-main = "build/worker/shim.mjs"
+main = "build/index.js"
 workers_dev = true
 compatibility_date = "2022-06-26"
 
