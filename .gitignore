@@ -1,7 +1,7 @@
 /target
 /dist
+/build
 **/*.rs.bk
-Cargo.lock
 bin/
 pkg/
 wasm-pack.log

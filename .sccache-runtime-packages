@@ -1,0 +1,3 @@
+# Native Worker build-tool dependencies
+libssl-dev
+pkg-config
