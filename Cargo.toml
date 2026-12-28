@@ -14,7 +14,7 @@ http = "1"
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 bytes = "1"
 http-body-util = "0.1"
-worker = { version = "0.9.0", features = ["http"] }
+worker = { version = "0.10.0", features = ["http"] }
 
 [profile.release]
 lto = "thin"
